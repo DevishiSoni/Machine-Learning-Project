@@ -1,0 +1,11 @@
+error_category,id,true_label,en_pred,fr_pred,english_text,french_text
+English ambiguous -> neutral,edz6ueh,ambiguous,neutral,-,"Wow, an sighting",-
+English ambiguous -> neutral,ed3yh0x,ambiguous,neutral,-,Ha. Do you have evidence of his cheating? Send it to his family and don’t say another word.,-
+English ambiguous -> neutral,edzabio,ambiguous,neutral,-,"Ok, fair enough. From your original post, it wasn't really clear that you looked at sources other than YouTube.",-
+English ambiguous -> neutral,ef7mlrx,ambiguous,neutral,-,. Gave up in October and haven’t looked back. I can’t believe how easy I’ve found it.,-
+English ambiguous -> neutral,edbp4ac,ambiguous,neutral,-,"i know there were talks about it, but its doubtful :(",-
+Cross-lingual EN-correct / FR-wrong,ed2bfov,ambiguous,ambiguous,positive,The jockeys one is amazing I don't know what you're talking about.,"Celui des jockeys est incroyable, je ne sais pas de quoi tu parles."
+Cross-lingual EN-correct / FR-wrong,ed61lxp,ambiguous,ambiguous,neutral,Same reaction I had last week when I learned that was once engaged to .,J'ai eu la même réaction la semaine dernière lorsque j'ai appris que avait été fiancé à .
+Cross-lingual EN-correct / FR-wrong,ed62vv7,ambiguous,ambiguous,positive,That's a surprise from this guy.,C'est une surprise de la part de ce type.
+Cross-lingual EN-correct / FR-wrong,ed8t9b1,ambiguous,ambiguous,neutral,You've never been to England have you?,"Tu n'es jamais allé en Angleterre, n'est-ce pas ?"
+Cross-lingual EN-correct / FR-wrong,ed9hw2m,ambiguous,ambiguous,neutral,What makes it ok as it is?,Qu’est-ce qui fait que c’est acceptable comme ça ?

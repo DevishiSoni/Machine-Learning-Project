@@ -1,0 +1,17 @@
+# Include PyTorch CUDA 12.4 wheel index for GPU acceleration on Windows/Linux
+# (still runs on CPU-only machines; falls back to PyPI on macOS)
+--extra-index-url https://download.pytorch.org/whl/cu124
+
+numpy>=1.26.0,<3.0.0
+pandas>=2.1.0,<3.0.0
+matplotlib>=3.8.0,<4.0.0
+scikit-learn>=1.4.0,<2.0.0
+scipy>=1.11.0,<2.0.0
+joblib>=1.3.0,<2.0.0
+pyarrow>=14.0.0
+sentence-transformers>=2.6.0
+huggingface_hub>=0.23.0
+fsspec>=2024.2.0
+torch>=2.1.0,<2.7.0
+jupyter>=1.0.0
+nbconvert>=7.14.0

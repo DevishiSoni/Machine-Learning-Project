@@ -11,3 +11,9 @@ __pycache__/
 *.egg-info/
 .venv/
 venv/
+
+# Embedding & artifact caches (rebuilt automatically at runtime)
+cache/
+milestone-6/cache/
+*.npy
+*.joblib
