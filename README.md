@@ -1,82 +1,86 @@
-# AvatarConnect: Cross-Lingual Emotion Classification - CSCI 3052U Group 23
+# AvatarConnect: Cross-Lingual Emotion Classification (CSCI 3052U Group 23)
 
-Our project focuses on the **AvatarConnect - Multilingual 3D AI Avatars for Student Wellness** topic from the Lee Language Lab. We evaluate how accurately emotion classification models identify user emotions from text messages across four broad emotion groups (`positive`, `negative`, `ambiguous`, `neutral`) and how performance transfers zero-shot across languages (English vs. French cross-lingual evaluation).
+## 1. Project Summary
 
-## Reproducing Results (`Milestone-6.ipynb`)
+This project evaluates text-based emotion classification across four broad emotion groups (`positive`, `negative`, `ambiguous`, `neutral`) on GoEmotions and tests zero-shot English-to-French cross-lingual transfer. We compare four models: a majority-class benchmark, TF-IDF + Multinomial Naive Bayes, TF-IDF + Logistic Regression, and frozen LaBSE (`sentence-transformers/LaBSE`) + Logistic Regression. On the English test set (`n = 5,027`), `LaBSE + Logistic Regression` achieves the highest Macro-F1 of `0.6332` (`95% CI [0.618, 0.648]`) versus `0.5911` for `TF-IDF + Logistic Regression` and `0.4660` for `TF-IDF + Naive Bayes`, and on zero-shot French evaluation (`n = 503` paired comments) it retains `0.6168` Macro-F1 (a non-significant `0.0316` drop, `95% CI [-0.011, 0.078]`) while `TF-IDF + Logistic Regression` drops by `0.3881` to `0.2150`.
 
-[`Milestone-6.ipynb`](Milestone-6.ipynb) is a single, self-contained, reproducible notebook that downloads the public Hugging Face datasets directly (`google-research-datasets/go_emotions` and `AnasAlokla/multilingual_go_emotions`), pins `SEED = 42` globally, caches LaBSE embeddings and trained model artifacts in `./cache/`, and regenerates all Milestone 5 tables, figures, and error analyses in `./outputs/` in a single **Run All** execution.
+## 2. Environment Setup
 
-### Option 1: Local Jupyter / CLI Execution
+- **Python version:** Python `3.13.16` (tested in Google Colab; `requirements.txt` supports Python 3.10–3.13)
+- **OS / Hardware tested:**
+  - Google Colab (Linux, NVIDIA GPU / CUDA `cu124`)
+  - Local Windows / Linux (CPU fallback supported automatically)
+- **Install command:**
 
 ```bash
 pip install -r requirements.txt
-jupyter nbconvert --to notebook --execute Milestone-6.ipynb --inplace
 ```
 
-Or open `Milestone-6.ipynb` in JupyterLab / VS Code and click **Run All**.
+> `requirements.txt` includes `--extra-index-url https://download.pytorch.org/whl/cu124` for CUDA 12.4 GPU acceleration on Windows/Linux and falls back to PyPI/CPU where CUDA wheels are not used.
 
-### Option 2: Google Colab
+## 3. Data Setup
 
-1. Upload or open `Milestone-6.ipynb` in Google Colab (no Google Drive mount or manual file uploads required).
-2. *(Recommended for faster LaBSE embedding generation)* Select **Runtime -> Change runtime type -> T4 GPU**.
-3. Run **Runtime -> Run all**.
+- **English dataset:** [`google-research-datasets/go_emotions`](https://huggingface.co/datasets/google-research-datasets/go_emotions) (Google GoEmotions; Demszky et al., 2020), released under the **CC BY 4.0** International License.
+- **French paired dataset:** [`AnasAlokla/multilingual_go_emotions`](https://huggingface.co/datasets/AnasAlokla/multilingual_go_emotions) (publicly hosted on Hugging Face Hub), filtered to `language == "fr"` and paired with the English splits.
+- **Download / preparation instructions:** No manual download, authentication token, or Google Drive mount is required. Running `Milestone_6.ipynb` automatically downloads both datasets from Hugging Face Hub, removes cross-split text leakage, maps the 28 fine-grained labels to the 4 emotion groups, and caches LaBSE embeddings and trained artifacts in `./cache/`.
 
-### Expected Runtime
+## 4. Main Result Regeneration
 
-| Environment | First Run (No `./cache/`) | Subsequent Runs (With `./cache/`) |
-| --- | --- | --- |
-| **GPU** (e.g., Colab T4) | ~5-10 minutes | < 1 minute |
-| **CPU** | 60+ minutes (frozen LaBSE encoding) | < 1 minute |
+- **Exact command (local CLI):**
 
-> Note: `./cache/` (`*.npy` embeddings, `.joblib` artifacts) is git-ignored so large binaries are not committed; it is built automatically on the first run.
+```bash
+jupyter nbconvert --to notebook --execute Milestone_6.ipynb --inplace
+```
 
-## Generated Outputs Mapping (`./outputs/`)
+*(Alternatively, open [`Milestone_6.ipynb`](Milestone_6.ipynb) in JupyterLab, VS Code, or Google Colab and run **Run All**.)*
 
-Running `Milestone-6.ipynb` generates all tables and figures in `./outputs/`, mapped below to the Milestone 5 report:
+- **Fixed random seed:** `SEED = 42` (pinned globally for Python `random`, `numpy`, and `torch` / `torch.cuda`).
+- **Expected runtime:**
+  - **GPU (e.g., Colab T4):** ~5–10 minutes on first run (no `./cache/`); < 1 minute on subsequent runs (with `./cache/`).
+  - **CPU:** 60+ minutes on first run (frozen LaBSE encoding); < 1 minute on subsequent runs (with `./cache/`).
+- **Output file paths (`./outputs/`):**
+  - Main results table: `./outputs/main_results_table.csv`
+  - Main results figure: `./outputs/fig_main_results.png`
+  - Additional tables & figures:
+    - `./outputs/cross_lingual_results.csv` (zero-shot EN vs. FR paired evaluation)
+    - `./outputs/paired_differences.csv` (paired bootstrap 95% CIs)
+    - `./outputs/per_class_en_vs_fr.csv` (per-class EN vs. FR F1 for LaBSE + LogReg)
+    - `./outputs/tuning_summary.csv` & `./outputs/experiment_log.csv` (hyperparameter tuning & 22-run log)
+    - `./outputs/french_predictions.csv` & `./outputs/error_analysis_examples.csv`
+    - `./outputs/fig_eda_overview.png`, `./outputs/fig_confusion_matrices.png`, `./outputs/fig_learning_curve.png`
 
-| Output File (`./outputs/`) | Milestone 5 Report Reference | Description |
-| --- | --- | --- |
-| `fig_eda_overview.png` | Milestone 2 / EDA Overview | 3-panel GoEmotions overview (examples by group, 28 emotion frequencies, word count boxplot) |
-| `tuning_summary.csv` | **Table 1** (Section 4.2) | 6-value hyperparameter grid search summary & selected validation Macro-F1 |
-| `main_results_table.csv` | **Table 2** (Section 4.3) | English test set (`n = 5,027`) Macro-F1, 95% bootstrap CI, precision, recall, accuracy, ambiguous F1, fit time |
-| `fig_main_results.png` | **Figure 1.0** (Section 4.3) | English test Macro-F1 bar chart with 95% bootstrap confidence intervals |
-| `paired_differences.csv` | **Table 3** (Section 4.4) | Paired bootstrap 95% CIs (`LogReg - NaiveBayes`, `LaBSE - LogReg`) |
-| `fig_confusion_matrices.png` | **Figures 1.1–1.3** (Sections 4.3, 4.5) | 3-panel row-normalized confusion matrices for NB, TF-IDF LogReg, and LaBSE LogReg |
-| `experiment_log.csv` | **Table 4** (Section 4.3) | Full 22-run experiment log (`E001`–`E018` tuning, `E019`–`E022` final evaluation) |
-| `fig_learning_curve.png` | **Figure 1.4** (Section 4.6) | Sensitivity analysis across 10%–100% training fractions |
-| `cross_lingual_results.csv` | **Table 5** (Section 4.6) | Zero-shot English-to-French paired evaluation (`n = 503`) with drop 95% CIs |
-| `french_predictions.csv` | Section 4.6 / Error Analysis | Row-level EN & FR predictions across all 3 trained models on the `n = 503` paired comments |
-| `per_class_en_vs_fr.csv` | **Table 6** (Section 4.6) | Per-class F1 comparison (`EN` vs. `FR` and `Change`) for `LaBSE + Logistic Regression` |
-| `error_analysis_examples.csv` | Sections 4.5–4.7 | Representative `ambiguous -> neutral` English errors and EN-correct / FR-wrong transfer failures |
+## 5. Expected Output
+
+After execution completes, `./outputs/main_results_table.csv` and `./outputs/cross_lingual_results.csv` should match the following metrics:
+
+**English Test Set (`./outputs/main_results_table.csv`, `n = 5,027`):**
+
+```text
+Model,Tuned setting,Val macro-F1,Test macro-F1,Test 95% CI,Macro precision,Macro recall,Accuracy,Ambiguous F1,Fit time (s)
+Naive benchmark (majority class),-,0.1397,0.1352,"[0.132, 0.139]",0.0926,0.25,0.3706,0.0,0.01
+TF-IDF + Naive Bayes,{'alpha': 0.03},0.451,0.466,"[0.451, 0.482]",0.5883,0.4617,0.5673,0.1699,0.04
+TF-IDF + Logistic Regression,{'C': 3},0.5841,0.5911,"[0.574, 0.608]",0.6293,0.5771,0.6539,0.3747,1.64
+LaBSE + Logistic Regression,{'C': 3},0.6217,0.6332,"[0.618, 0.648]",0.6457,0.6244,0.6742,0.4972,2.08
+```
+
+**Zero-Shot English-to-French Evaluation (`./outputs/cross_lingual_results.csv`, `n = 503`):**
+
+```text
+Model,English macro-F1,French macro-F1,Drop (EN-FR),Drop 95% CI
+LaBSE + Logistic Regression,0.6484,0.6168,0.0316,"[-0.011, 0.078]"
+TF-IDF + Logistic Regression,0.6031,0.215,0.3881,"[0.333, 0.443]"
+TF-IDF + Naive Bayes,0.4542,0.261,0.1932,"[0.138, 0.246]"
+```
 
 ## Repository Structure
 
 ```text
 .
-├── .gitignore
-├── Milestone-6.ipynb     # Single self-contained reproducible pipeline (Milestone 6)
+├── Milestone_6.ipynb     # Single self-contained reproducible pipeline
 ├── README.md
 ├── requirements.txt      # Python dependencies for local / Colab execution
-├── milestone-2/          # Dataset selection, EDA, visualization, and preprocessing
-│   └── notebook.ipynb
-├── milestone-3/          # Baseline models (Majority Class & TF-IDF + Multinomial Naive Bayes)
-│   ├── milestone-3.ipynb
-│   └── milestone_3.ipynb
-└── milestone-5/          # Milestone 5 development notebooks, error samples, and figures
-    ├── Notebook1_English_Pipeline.ipynb
-    ├── Notebook2_French_CrossLingual.ipynb
-    ├── milestone-5.ipynb
-    ├── milestone-5_Matthew.ipynb
-    ├── error_sample.csv
-    ├── fig1_confusion_matrices.png
-    └── fig2_learning_curve.png
+├── outputs/              # Generated CSV tables and PNG figures
+├── milestone-2/          # Dataset selection, EDA, and preprocessing
+├── milestone-3/          # Baseline models (Majority Class & TF-IDF + Naive Bayes)
+└── milestone-5/          # Development notebooks, error samples, and figures
 ```
-
-## Milestone Overview
-
-- **`Milestone 1`**: Project proposal, team contract, and initial planning documents.
-- **`Milestone 2`**: [`milestone-2/notebook.ipynb`](milestone-2/notebook.ipynb) — Google GoEmotions dataset selection, exploratory data analysis, visualization, and text preprocessing.
-- **`Milestone 3`**: [`milestone-3/milestone-3.ipynb`](milestone-3/milestone-3.ipynb) and [`milestone-3/milestone_3.ipynb`](milestone-3/milestone_3.ipynb) — Majority Class benchmark and TF-IDF + Multinomial Naive Bayes baseline evaluations.
-- **`Milestone 4`**: Intermediate progress reports and hyperparameter exploration drafts.
-- **`Milestone 5`**: English training/tuning pipeline ([`Notebook1_English_Pipeline.ipynb`](milestone-5/Notebook1_English_Pipeline.ipynb)), French cross-lingual evaluation ([`Notebook2_French_CrossLingual.ipynb`](milestone-5/Notebook2_French_CrossLingual.ipynb)), French Multilingual GoEmotions cleaning ([`milestone-5.ipynb`](milestone-5/milestone-5.ipynb)), teammate modeling notebook ([`milestone-5_Matthew.ipynb`](milestone-5/milestone-5_Matthew.ipynb)), error analysis sample ([`error_sample.csv`](milestone-5/error_sample.csv)), and figures ([`fig1_confusion_matrices.png`](milestone-5/fig1_confusion_matrices.png), [`fig2_learning_curve.png`](milestone-5/fig2_learning_curve.png)).
-- **`Milestone 6`**: [`Milestone-6.ipynb`](Milestone-6.ipynb) — Consolidated, self-contained, reproducible pipeline regenerating all Milestone 5 results, tables, figures, and error analyses in a single execution.
