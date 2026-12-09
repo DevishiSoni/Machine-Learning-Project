@@ -1,4 +1,4 @@
 Model,English macro-F1,French macro-F1,Drop (EN-FR),Drop 95% CI
-LaBSE + Logistic Regression,0.6484,0.6168,0.0316,"[-0.011, 0.078]"
-TF-IDF + Logistic Regression,0.6031,0.215,0.3881,"[0.333, 0.443]"
-TF-IDF + Naive Bayes,0.4542,0.261,0.1932,"[0.138, 0.246]"
+LaBSE + Logistic Regression,0.6325,0.5868,0.0457,"[0.032, 0.059]"
+TF-IDF + Logistic Regression,0.5917,0.1987,0.393,"[0.375, 0.412]"
+TF-IDF + Naive Bayes,0.466,0.2512,0.2148,"[0.197, 0.234]"

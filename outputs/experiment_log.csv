@@ -1,23 +1,33 @@
 run_id,date,stage,model,hyperparameters,seed,data_split,val_macro_f1,test_macro_f1,runtime_s,observations
-E001,2026-12-06,tuning,TF-IDF + Naive Bayes,{'alpha': 0.01},42,"GoEmotions official split, 4 groups",0.4493,-,0.06,
-E002,2026-12-06,tuning,TF-IDF + Naive Bayes,{'alpha': 0.03},42,"GoEmotions official split, 4 groups",0.451,-,0.04,
-E003,2026-12-06,tuning,TF-IDF + Naive Bayes,{'alpha': 0.1},42,"GoEmotions official split, 4 groups",0.4489,-,0.04,
-E004,2026-12-06,tuning,TF-IDF + Naive Bayes,{'alpha': 0.3},42,"GoEmotions official split, 4 groups",0.4442,-,0.04,
-E005,2026-12-06,tuning,TF-IDF + Naive Bayes,{'alpha': 1.0},42,"GoEmotions official split, 4 groups",0.4223,-,0.05,
-E006,2026-12-06,tuning,TF-IDF + Naive Bayes,{'alpha': 3.0},42,"GoEmotions official split, 4 groups",0.3585,-,0.04,
-E007,2026-12-06,tuning,TF-IDF + Logistic Regression,{'C': 0.03},42,"GoEmotions official split, 4 groups",0.3943,-,0.26,
-E008,2026-12-06,tuning,TF-IDF + Logistic Regression,{'C': 0.1},42,"GoEmotions official split, 4 groups",0.491,-,0.43,
-E009,2026-12-06,tuning,TF-IDF + Logistic Regression,{'C': 0.3},42,"GoEmotions official split, 4 groups",0.5511,-,0.59,
-E010,2026-12-06,tuning,TF-IDF + Logistic Regression,{'C': 1},42,"GoEmotions official split, 4 groups",0.5802,-,0.82,
-E011,2026-12-06,tuning,TF-IDF + Logistic Regression,{'C': 3},42,"GoEmotions official split, 4 groups",0.5841,-,1.64,
-E012,2026-12-06,tuning,TF-IDF + Logistic Regression,{'C': 10},42,"GoEmotions official split, 4 groups",0.5689,-,1.92,
-E013,2026-12-06,tuning,LaBSE + Logistic Regression,{'C': 0.03},42,"GoEmotions official split, 4 groups",0.5764,-,0.56,
-E014,2026-12-06,tuning,LaBSE + Logistic Regression,{'C': 0.1},42,"GoEmotions official split, 4 groups",0.6046,-,0.78,
-E015,2026-12-06,tuning,LaBSE + Logistic Regression,{'C': 0.3},42,"GoEmotions official split, 4 groups",0.6172,-,0.79,
-E016,2026-12-06,tuning,LaBSE + Logistic Regression,{'C': 1},42,"GoEmotions official split, 4 groups",0.6183,-,1.47,
-E017,2026-12-06,tuning,LaBSE + Logistic Regression,{'C': 3},42,"GoEmotions official split, 4 groups",0.6217,-,2.2,
-E018,2026-12-06,tuning,LaBSE + Logistic Regression,{'C': 10},42,"GoEmotions official split, 4 groups",0.6199,-,2.62,
-E019,2026-12-06,final,Naive benchmark (majority class),-,42,"GoEmotions official split, 4 groups",0.1397,0.1352,0.01,test set scored once; selection used validation only
-E020,2026-12-06,final,TF-IDF + Naive Bayes,{'alpha': 0.03},42,"GoEmotions official split, 4 groups",0.451,0.466,0.04,test set scored once; selection used validation only
-E021,2026-12-06,final,TF-IDF + Logistic Regression,{'C': 3},42,"GoEmotions official split, 4 groups",0.5841,0.5911,1.64,test set scored once; selection used validation only
-E022,2026-12-06,final,LaBSE + Logistic Regression,{'C': 3},42,"GoEmotions official split, 4 groups",0.6217,0.6332,2.08,test set scored once; selection used validation only
+E001,2026-12-07,tuning,TF-IDF + Naive Bayes,{'alpha': 0.01},42,"GoEmotions official split, 4 groups",0.4493,-,0.07,
+E002,2026-12-07,tuning,TF-IDF + Naive Bayes,{'alpha': 0.03},42,"GoEmotions official split, 4 groups",0.451,-,0.05,
+E003,2026-12-07,tuning,TF-IDF + Naive Bayes,{'alpha': 0.1},42,"GoEmotions official split, 4 groups",0.4489,-,0.05,
+E004,2026-12-07,tuning,TF-IDF + Naive Bayes,{'alpha': 0.3},42,"GoEmotions official split, 4 groups",0.4442,-,0.05,
+E005,2026-12-07,tuning,TF-IDF + Naive Bayes,{'alpha': 1.0},42,"GoEmotions official split, 4 groups",0.4223,-,0.05,
+E006,2026-12-07,tuning,TF-IDF + Naive Bayes,{'alpha': 3.0},42,"GoEmotions official split, 4 groups",0.3585,-,0.05,
+E007,2026-12-07,tuning,TF-IDF + Logistic Regression,{'C': 0.03},42,"GoEmotions official split, 4 groups",0.3943,-,0.31,
+E008,2026-12-07,tuning,TF-IDF + Logistic Regression,{'C': 0.1},42,"GoEmotions official split, 4 groups",0.491,-,0.54,
+E009,2026-12-07,tuning,TF-IDF + Logistic Regression,{'C': 0.3},42,"GoEmotions official split, 4 groups",0.5511,-,0.82,
+E010,2026-12-07,tuning,TF-IDF + Logistic Regression,{'C': 1},42,"GoEmotions official split, 4 groups",0.5799,-,0.95,
+E011,2026-12-07,tuning,TF-IDF + Logistic Regression,{'C': 3},42,"GoEmotions official split, 4 groups",0.584,-,1.46,
+E012,2026-12-07,tuning,TF-IDF + Logistic Regression,{'C': 10},42,"GoEmotions official split, 4 groups",0.5716,-,2.56,
+E013,2026-12-07,tuning,LaBSE + Logistic Regression,{'C': 0.03},42,"GoEmotions official split, 4 groups",0.577,-,1.53,
+E014,2026-12-07,tuning,LaBSE + Logistic Regression,{'C': 0.1},42,"GoEmotions official split, 4 groups",0.604,-,2.58,
+E015,2026-12-07,tuning,LaBSE + Logistic Regression,{'C': 0.3},42,"GoEmotions official split, 4 groups",0.6163,-,3.08,
+E016,2026-12-07,tuning,LaBSE + Logistic Regression,{'C': 1},42,"GoEmotions official split, 4 groups",0.6179,-,4.43,
+E017,2026-12-07,tuning,LaBSE + Logistic Regression,{'C': 3},42,"GoEmotions official split, 4 groups",0.6224,-,7.3,
+E018,2026-12-07,tuning,LaBSE + Logistic Regression,{'C': 10},42,"GoEmotions official split, 4 groups",0.6208,-,5.58,
+E019,2026-12-07,final,Naive benchmark (majority class),-,42,"GoEmotions official split, 4 groups",0.1397,0.1352,0.02,test set scored once; selection used validation only
+E020,2026-12-07,final,TF-IDF + Naive Bayes,{'alpha': 0.03},42,"GoEmotions official split, 4 groups",0.451,0.466,0.05,test set scored once; selection used validation only
+E021,2026-12-07,final,TF-IDF + Logistic Regression,{'C': 3},42,"GoEmotions official split, 4 groups",0.584,0.5917,1.49,test set scored once; selection used validation only
+E022,2026-12-07,final,LaBSE + Logistic Regression,{'C': 3},42,"GoEmotions official split, 4 groups",0.6224,0.6325,7.31,test set scored once; selection used validation only
+E023,2026-12-07,ablation,Imbalance: NB: full,{'alpha': 0.03},42,"GoEmotions official split, 4 groups",0.451,-,0.08,validation only; not used for model selection
+E024,2026-12-07,ablation,Imbalance: NB: no class priors,fit_prior=False,42,"GoEmotions official split, 4 groups",0.4939,-,0.07,validation only; not used for model selection
+E025,2026-12-07,ablation,Imbalance: TF-IDF LR: full,{'C': 3},42,"GoEmotions official split, 4 groups",0.584,-,1.53,validation only; not used for model selection
+E026,2026-12-07,ablation,Imbalance: TF-IDF LR: class-weighted,class_weight=balanced,42,"GoEmotions official split, 4 groups",0.5839,-,1.73,validation only; not used for model selection
+E027,2026-12-07,ablation,Imbalance: LaBSE LR: full,{'C': 3},42,"GoEmotions official split, 4 groups",0.6224,-,6.57,validation only; not used for model selection
+E028,2026-12-07,ablation,Imbalance: LaBSE LR: class-weighted,class_weight=balanced,42,"GoEmotions official split, 4 groups",0.621,-,8.73,validation only; not used for model selection
+E029,2026-12-07,ablation,Features: NB: unigrams + bigrams,"ngram_range=(1,2)",42,"GoEmotions official split, 4 groups",0.501,-,0.08,validation only; not used for model selection
+E030,2026-12-07,ablation,Features: TF-IDF LR: unigrams + bigrams,"ngram_range=(1,2)",42,"GoEmotions official split, 4 groups",0.587,-,1.72,validation only; not used for model selection
+E031,2026-12-07,ablation,Preprocessing: NB: placeholders kept,placeholders kept as tokens,42,"GoEmotions official split, 4 groups",0.4552,-,0.06,validation only; not used for model selection
+E032,2026-12-07,ablation,Preprocessing: TF-IDF LR: placeholders kept,placeholders kept as tokens,42,"GoEmotions official split, 4 groups",0.5841,-,1.6,validation only; not used for model selection
